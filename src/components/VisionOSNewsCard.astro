@@ -25,7 +25,7 @@ const isHalloween = item.theme === "halloween";
   <span class="news-card-accent" aria-hidden="true"></span>
 
   {imageList.length === 1 && (
-    <div class="news-card-image">
+    <div class:list={["news-card-image", { "news-card-image--contain": item.imageFit === "contain" }]}>
       <img
         src={imageList[0]}
         alt={item.title}
@@ -453,5 +453,18 @@ const isHalloween = item.theme === "halloween";
     .news-card-gallery-item img {
       transition: none;
     }
+  }
+  .news-card-image--contain {
+    aspect-ratio: auto;
+    max-height: 520px;
+    background: #eaf4ea;
+    padding: 12px;
+  }
+
+  .news-card-image--contain img {
+    width: 100%;
+    height: auto;
+    max-height: 496px;
+    object-fit: contain;
   }
 </style>

@@ -10,11 +10,27 @@ export interface NewsItem {
   body: string[];
   author?: string;
   image?: string;
+  imageFit?: "cover" | "contain";
   images?: string[];
   theme?: "halloween" | "default";
 }
 
 export const news: NewsItem[] = [
+  {
+    date: "2026-11-28",
+    dateLabel: "28 nov. 2026",
+    category: "Solidarité",
+    title: "🎁 Un Noël pour tous : les boîtes de Noël solidaires",
+    body: [
+      "Le ping de Camphin participe à cette belle action : UN NOËL POUR TOUS.",
+      "Pour quelques euros, vous pouvez si vous le souhaitez réunir dans une boîte à chaussures quelques petites attentions (un truc chaud, un truc bon, un loisir, un produit de beauté et un mot doux) qui seront remises aux personnes en grande difficulté le soir de Noël.",
+      "N'hésitez pas à contacter le président Éric Rambure si vous souhaitez transmettre votre petit cadeau. Merci de préciser homme / femme / enfant afin de distribuer les boîtes aux bénéficiaires avec cohérence.",
+      "Chaque geste compte ! Merci pour eux.",
+    ],
+    author: "Éric",
+    image: "/images/news/boites-de-noel.jpg",
+    imageFit: "contain",
+  },
   {
     date: "2026-10-21",
     dateLabel: "21 oct. 2026",
