@@ -1,4 +1,5 @@
 ---
+import BirthdayBanner from "../components/BirthdayBanner.astro";
 /**
  * =========================================================
  * VISIONOS — BASE LAYOUT
@@ -40,7 +41,6 @@ const fullSiteName =
 // ---------------------------------------------------------
 // SCHEMA.ORG — SPORTS CLUB (enrichi)
 // ---------------------------------------------------------
-
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SportsClub",
@@ -87,7 +87,6 @@ const structuredData = {
   ],
 };
 ---
-
 <!doctype html>
 <html lang="fr" data-theme={themeName}>
 
@@ -294,8 +293,8 @@ const structuredData = {
   </head>
 
   <body>
-
-    <slot />
+  <BirthdayBanner name="Stéphane" />
+<slot />
 
     <!-- =================================================
          PROGRESSIVE ENHANCEMENT

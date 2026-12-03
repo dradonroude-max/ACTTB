@@ -1,0 +1,90 @@
+---
+interface Props {
+  name?: string;
+}
+const { name = "Stéphane" } = Astro.props;
+---
+
+<div id="actt-birthday-banner" class="bday-banner" role="status" aria-live="polite">
+  <div class="bday-pill">
+    <span class="bday-ping" aria-hidden="true">🏓</span>
+    <span class="bday-text">
+      Joyeux anniversaire <strong>{name}</strong> ! Toute l'équipe de l'ACTT te souhaite une belle journée 🎉
+    </span>
+  </div>
+</div>
+
+<style>
+  .bday-banner {
+    position: fixed;
+    top: 6.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 45;
+    width: max-content;
+    max-width: calc(100vw - 1.5rem);
+    pointer-events: none;
+    animation: bday-drop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .bday-pill {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background: rgba(8, 24, 48, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.35),
+      0 0 18px rgba(16, 185, 129, 0.22);
+    color: #f8fafc;
+    font-size: 0.84rem;
+    line-height: 1.25;
+  }
+
+  .bday-ping {
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    animation: bday-bounce 1.8s ease-in-out infinite;
+  }
+
+  .bday-text strong {
+    background: linear-gradient(90deg, #38bdf8, #34d399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+  }
+
+  @keyframes bday-drop {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -10px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  @keyframes bday-bounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-2px) rotate(10deg); }
+  }
+
+  @media (max-width: 640px) {
+    .bday-banner {
+      top: 5.5rem;
+    }
+
+    .bday-pill {
+      border-radius: 1rem;
+      font-size: 0.78rem;
+      padding: 0.4rem 0.85rem;
+    }
+  }
+</style>
