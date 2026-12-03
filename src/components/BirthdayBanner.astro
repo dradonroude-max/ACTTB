@@ -14,7 +14,7 @@ const { name = "Stéphane" } = Astro.props;
   </div>
 </div>
 
-<style>
+<style is:global>
   .bday-banner {
     position: fixed;
     top: 6.25rem;
@@ -34,7 +34,7 @@ const { name = "Stéphane" } = Astro.props;
     gap: 0.6rem;
     padding: 0.45rem 1rem;
     border-radius: 999px;
-    background: rgba(8, 24, 48, 0.82);
+    background: rgba(8, 24, 48, 0.88);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(56, 189, 248, 0.45);
