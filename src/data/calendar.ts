@@ -27,32 +27,9 @@ export interface Result {
 }
 
 // ---------------------------------------------------------
-// CALENDRIER (Matchs à venir : Journées 6 à 7)
+// CALENDRIER (Matchs à venir : Journée 7)
 // ---------------------------------------------------------
 export const calendar: Match[] = [
-  // --- Journée 6 : 06/12/2026 ---
-  {
-    date: "2026-12-06",
-    dateLabel: "Dim. 6 déc.",
-    time: "14h00",
-    team: "Équipe 1",
-    division: "D1",
-    journee: "J6",
-    opponent: "MARCQ TT",
-    location: "extérieur",
-    opponentCity: "MARCQ",
-  },
-  {
-    date: "2026-12-06",
-    dateLabel: "Dim. 6 déc.",
-    time: "14h00",
-    team: "Équipe 2",
-    division: "D3",
-    journee: "J6",
-    opponent: "MONS TT",
-    location: "domicile",
-  },
-
   // --- Journée 7 : 13/12/2026 ---
   {
     date: "2026-12-13",
@@ -77,10 +54,33 @@ export const calendar: Match[] = [
 ];
 
 // ---------------------------------------------------------
-// RÉSULTATS (Journées 1 à 5)
+// RÉSULTATS (Journées 1 à 6)
 // ---------------------------------------------------------
 export const recentResults: Result[] = [
-  // --- Journée 5 : 22/11/2026 (Aujourd'hui) ---
+  // --- Journée 6 : 06/12/2026 ---
+  {
+    date: "2026-12-06",
+    dateLabel: "6 déc. 2026",
+    team: "Équipe 1",
+    division: "D1",
+    journee: "J6",
+    opponent: "MARCQ TT 6",
+    score: "5-9",
+    outcome: "defaite",
+    location: "extérieur",
+  },
+  {
+    date: "2026-12-06",
+    dateLabel: "6 déc. 2026",
+    team: "Équipe 2",
+    division: "D3",
+    journee: "J6",
+    opponent: "MONS TT 8",
+    score: "8-6",
+    outcome: "victoire",
+    location: "extérieur",
+  },
+  // --- Journée 5 : 22/11/2026 ---
   {
     date: "2026-11-22",
     dateLabel: "22 nov. 2026",
