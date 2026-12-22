@@ -28,7 +28,7 @@ export const news: NewsItem[] = [
       "Chaque geste compte ! Merci pour eux.",
     ],
     author: "Éric",
-    image: "/images/news/boites-de-noel.jpg",
+    image: "/images/news/boites-de-noel.webp",
     imageFit: "contain",
   },
   {

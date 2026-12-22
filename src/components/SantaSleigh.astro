@@ -1,0 +1,295 @@
+---
+// Affichage automatique du 1er au 26 décembre.
+// Repasser FORCE_PREVIEW à false avant la mise en production.
+const FORCE_PREVIEW = true;
+
+const now = new Date();
+const month = now.getMonth() + 1;
+const day = now.getDate();
+const isDecemberPeriod = FORCE_PREVIEW || (month === 12 && day >= 1 && day <= 26);
+---
+
+{isDecemberPeriod && (
+  <div class="santa-sleigh-layer" aria-hidden="true">
+    <div class="santa-sleigh-runner">
+      <svg
+        class="santa-sleigh-svg"
+        viewBox="0 0 420 120"
+        width="420"
+        height="120"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <!-- Dégradés Premium -->
+          <linearGradient id="sleighRed" x1="100" y1="45" x2="215" y2="95" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ef4444" />
+            <stop offset="55%" stop-color="#b91c1c" />
+            <stop offset="100%" stop-color="#7f1d1d" />
+          </linearGradient>
+
+          <linearGradient id="goldTrim" x1="90" y1="70" x2="230" y2="105" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="45%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#b45309" />
+          </linearGradient>
+
+          <linearGradient id="reindeerCoat" x1="250" y1="30" x2="395" y2="85" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#d6a06c" />
+            <stop offset="60%" stop-color="#9a6437" />
+            <stop offset="100%" stop-color="#6b4220" />
+          </linearGradient>
+
+          <linearGradient id="reindeerBack" x1="220" y1="35" x2="330" y2="85" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#b68150" />
+            <stop offset="100%" stop-color="#5c3618" />
+          </linearGradient>
+
+          <linearGradient id="sackGrad" x1="108" y1="35" x2="156" y2="75" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#b45309" />
+            <stop offset="100%" stop-color="#78350f" />
+          </linearGradient>
+
+          <radialGradient id="rudolphGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff2e4c" stop-opacity="1" />
+            <stop offset="45%" stop-color="#ff2e4c" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#ff2e4c" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="magicTrail" x1="0" y1="78" x2="115" y2="78" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+            <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#fef08a" stop-opacity="0.75" />
+          </linearGradient>
+        </defs>
+
+        <!-- TRAÎNÉE MAGIQUE D'ÉTOILES -->
+        <g class="magic-dust">
+          <path d="M8 82 Q55 72 108 82" stroke="url(#magicTrail)" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M22 90 Q65 84 112 88" stroke="url(#magicTrail)" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+          <!-- Étoiles scintillantes -->
+          <path class="sparkle s1" d="M26 70 L28 74 L32 76 L28 78 L26 82 L24 78 L20 76 L24 74 Z" fill="#fef08a" />
+          <path class="sparkle s2" d="M56 62 L57.5 65 L60.5 66.5 L57.5 68 L56 71 L54.5 68 L51.5 66.5 L54.5 65 Z" fill="#7dd3fc" />
+          <path class="sparkle s3" d="M78 78 L80 82 L84 84 L80 86 L78 90 L76 86 L72 84 L76 82 Z" fill="#fef08a" />
+          <circle class="sparkle s2" cx="42" cy="88" r="1.8" fill="#ffffff" />
+          <circle class="sparkle s1" cx="68" cy="72" r="1.5" fill="#7dd3fc" />
+          <circle class="sparkle s3" cx="92" cy="68" r="1.7" fill="#fef08a" />
+        </g>
+
+        <!-- RÊNES DORÉES -->
+        <path
+          d="M188 55 Q232 66 286 52 M188 55 Q268 72 360 47"
+          stroke="url(#goldTrim)"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          opacity="0.9"
+        />
+
+        <!-- RENNE ARRIÈRE (profondeur) -->
+        <g class="reindeer-back">
+          <!-- Corps -->
+          <path
+            d="M250 61 C258 53, 276 52, 289 55 L298 44 C300 41, 304 41, 306 43 L313 44 C315 45, 315 48, 312 49 L304 51 L299 63 C296 68, 286 70, 274 69 C264 69, 255 68, 250 61 Z"
+            fill="url(#reindeerBack)"
+          />
+          <!-- Pattes en galop -->
+          <path d="M257 65 L245 77 L237 79" stroke="#6b4220" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M266 66 L259 80 L253 84" stroke="#5c3618" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M286 65 L298 76 L307 75" stroke="#6b4220" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M291 63 L305 70 L312 67" stroke="#5c3618" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Bois -->
+          <path d="M301 42 L297 30 L291 27 M297 34 L303 31 M303 42 L307 32 L313 29" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+          <!-- Collier doré -->
+          <path d="M293 52 L300 57" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+
+        <!-- RENNE DE TÊTE (RODOLPHE) -->
+        <g class="reindeer-lead">
+          <!-- Queue -->
+          <path d="M322 57 L315 53" stroke="#d6a06c" stroke-width="3" stroke-linecap="round" />
+          <!-- Corps sculpté -->
+          <path
+            d="M321 58 C331 49, 351 48, 366 52 L376 39 C378 36, 383 35, 386 38 L394 40 C397 41, 397 45, 393 46 L383 48 L377 61 C373 67, 361 69, 347 68 C336 68, 326 65, 321 58 Z"
+            fill="url(#reindeerCoat)"
+          />
+          <!-- Ventre clair -->
+          <path d="M334 65 C345 67, 360 66, 370 62" stroke="#f3d5b5" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+          <!-- Pattes en plein vol -->
+          <path d="M328 63 L315 77 L305 80" stroke="#9a6437" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M337 64 L329 80 L322 86" stroke="#7c4d25" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M362 63 L376 76 L387 74" stroke="#9a6437" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M368 60 L384 68 L393 64" stroke="#7c4d25" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Bois ramifiés -->
+          <path
+            d="M380 37 L375 22 L368 18 M375 27 L382 23 M383 37 L388 24 L396 20 M388 28 L394 28"
+            stroke="#fef08a"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <!-- Collier + clochette -->
+          <path d="M370 49 L378 55" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="379" cy="56" r="2.4" fill="#fef08a" />
+          <!-- Nez lumineux de Rodolphe -->
+          <circle cx="396" cy="42" r="9" fill="url(#rudolphGlow)" class="rudolph-aura" />
+          <circle cx="396" cy="42" r="2.5" fill="#ff2e4c" />
+          <circle cx="395.3" cy="41.3" r="0.8" fill="#ffffff" />
+        </g>
+
+        <!-- TRAÎNEAU + HOTTE + PÈRE NOËL -->
+        <g class="santa-sleigh-body">
+          <!-- Hotte de cadeaux -->
+          <path
+            d="M108 66 C102 48, 114 33, 131 35 C145 36, 152 49, 148 66 Z"
+            fill="url(#sackGrad)"
+            stroke="#f59e0b"
+            stroke-width="1.2"
+          />
+          <!-- Cadeaux qui dépassent -->
+          <!-- Cadeau cyan (rappel ACTT) -->
+          <rect x="112" y="28" width="14" height="13" rx="2" fill="#0ea5e9" transform="rotate(-12 119 34)" />
+          <path d="M118 27 L120 41 M112 34 L126 32" stroke="#fef08a" stroke-width="1.8" />
+          <!-- Cadeau émeraude -->
+          <rect x="127" y="25" width="13" height="12" rx="2" fill="#10b981" transform="rotate(8 133 31)" />
+          <path d="M133 25 L132 37 M127 31 L140 32" stroke="#ffffff" stroke-width="1.6" />
+          <!-- Cadeau or -->
+          <rect x="138" y="34" width="11" height="10" rx="1.8" fill="#f59e0b" transform="rotate(14 143 39)" />
+          <path d="M143 34 L142 44" stroke="#ef4444" stroke-width="1.6" />
+
+          <!-- PÈRE NOËL -->
+          <!-- Manteau -->
+          <path d="M153 68 C154 50, 162 44, 173 46 L181 68 Z" fill="#dc2626" />
+          <!-- Bras tendu tenant les rênes -->
+          <path d="M168 52 L187 55" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round" />
+          <circle cx="188" cy="55" r="3" fill="#1e293b" />
+          <!-- Bordure fourrure blanche -->
+          <path d="M159 48 C165 51, 172 51, 176 48" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Visage -->
+          <circle cx="169" cy="39" r="6" fill="#fed7aa" />
+          <!-- Barbe fournie -->
+          <path d="M165 41 C166 50, 174 51, 176 43 C174 42, 169 41, 165 41 Z" fill="#ffffff" />
+          <!-- Bonnet + pompon -->
+          <path d="M162 36 C164 26, 174 25, 176 35 Z" fill="#dc2626" />
+          <path d="M162 36 Q155 34 152 38" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="151" cy="38.5" r="2.8" fill="#ffffff" />
+          <path d="M161 36.5 H176.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+
+          <!-- COQUE DU TRAÎNEAU -->
+          <path
+            d="M96 58 C100 58, 105 64, 112 65 L178 65 C192 65, 200 56, 204 48 C206 44, 211 45, 210 50 C206 66, 196 81, 178 83 L114 83 C103 83, 96 74, 96 58 Z"
+            fill="url(#sleighRed)"
+            stroke="url(#goldTrim)"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+          <!-- Reflet brillant VisionOS sur la coque -->
+          <path
+            d="M114 70 H178 C186 70, 192 66, 196 60"
+            stroke="rgba(255, 255, 255, 0.35)"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <!-- Arabesque dorée sur le flanc -->
+          <path
+            d="M120 76 Q146 71 174 76"
+            stroke="url(#goldTrim)"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            opacity="0.85"
+          />
+
+          <!-- PATINS DORÉS -->
+          <path
+            d="M94 94 H196 C210 94, 218 87, 219 78 C219 74, 214 73, 212 76"
+            stroke="url(#goldTrim)"
+            stroke-width="3.4"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <!-- Montants des patins -->
+          <path d="M118 83 L114 94 M148 83 L148 94 M178 83 L182 94" stroke="url(#goldTrim)" stroke-width="2.6" stroke-linecap="round" />
+        </g>
+      </svg>
+    </div>
+  </div>
+)}
+
+<style>
+  .santa-sleigh-layer {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    height: 115px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 35;
+  }
+
+  .santa-sleigh-runner {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    transform: translate3d(-440px, 0, 0);
+    animation: santaFlyAcross 36s linear infinite;
+    will-change: transform;
+    filter: drop-shadow(0 8px 20px rgba(2, 6, 23, 0.45)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.18));
+  }
+
+  .santa-sleigh-svg {
+    display: block;
+    width: clamp(230px, 24vw, 350px);
+    height: auto;
+    animation: santaGlide 3.2s ease-in-out infinite;
+  }
+
+  .sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .s1 { animation: twinkle 1.4s ease-in-out infinite; }
+  .s2 { animation: twinkle 1.8s ease-in-out 0.4s infinite; }
+  .s3 { animation: twinkle 1.6s ease-in-out 0.8s infinite; }
+
+  .rudolph-aura {
+    animation: nosePulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes santaFlyAcross {
+    0% {
+      transform: translate3d(-440px, 0, 0);
+    }
+    74% {
+      transform: translate3d(calc(100vw + 440px), 0, 0);
+    }
+    100% {
+      transform: translate3d(calc(100vw + 440px), 0, 0);
+    }
+  }
+
+  @keyframes santaGlide {
+    0%, 100% {
+      transform: translateY(0px) rotate(-1.2deg);
+    }
+    50% {
+      transform: translateY(-7px) rotate(1.4deg);
+    }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.75); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+
+  @keyframes nosePulse {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .santa-sleigh-layer {
+      display: none !important;
+    }
+  }
+</style>

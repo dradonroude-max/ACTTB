@@ -1,0 +1,120 @@
+---
+// Micro-interactions SVG + CSS (0 dépendance, < 1 Ko)
+// Ajoute une mini-raquette + balle animée au survol sur les boutons "Venir essayer"
+---
+
+<script>
+  const RACKET_SVG = `
+    <span class="actt-micro-pingpong" aria-hidden="true">
+      <svg viewBox="0 0 28 24" width="22" height="19" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="actt-mp-racket">
+          <!-- Manche bois -->
+          <rect x="3.5" y="13.5" width="3.2" height="7.5" rx="1.4" transform="rotate(28 5 17)" fill="#d6a06c"/>
+          <!-- Palette rouge -->
+          <ellipse cx="10.5" cy="10.5" rx="5.8" ry="6.4" transform="rotate(-24 10.5 10.5)" fill="#ef4444" stroke="#fca5a5" stroke-width="0.8"/>
+          <!-- Reflet sur la palette -->
+          <path d="M7.5 7.5C8.6 6.2 10.4 5.8 11.8 6.4" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
+        <!-- Éclat d'impact -->
+        <circle class="actt-mp-spark" cx="17.5" cy="9.5" r="2.2" stroke="#7dd3fc" stroke-width="1.2" opacity="0"/>
+        <!-- Balle de ping-pong -->
+        <circle class="actt-mp-ball" cx="21" cy="7.5" r="2.8" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.8"/>
+      </svg>
+    </span>
+  `;
+
+  const attachMicroInteractions = () => {
+    const candidates = document.querySelectorAll<HTMLElement>("a, button");
+    candidates.forEach((el) => {
+      if (el.dataset.acttMicro === "1" || el.closest("header")) return;
+      const text = (el.textContent || "").trim().toLowerCase();
+      if (text.includes("venir essayer")) {
+        el.dataset.acttMicro = "1";
+        el.classList.add("actt-btn-micro");
+        el.insertAdjacentHTML("beforeend", RACKET_SVG);
+      }
+    });
+  };
+
+  document.addEventListener("astro:page-load", attachMicroInteractions);
+  if (document.readyState === "complete") {
+    attachMicroInteractions();
+  } else {
+    window.addEventListener("load", attachMicroInteractions, { once: true });
+  }
+</script>
+
+<style is:global>
+  .actt-btn-micro {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+
+  .actt-btn-micro:active {
+    transform: scale(0.97);
+  }
+
+  .actt-micro-pingpong {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+    pointer-events: none;
+  }
+
+  .actt-mp-racket {
+    transform-origin: 6px 18px;
+    transition: transform 0.25s ease;
+  }
+
+  .actt-mp-ball {
+    transform-origin: 21px 7.5px;
+    transition: transform 0.25s ease;
+  }
+
+  /* Animation au survol : frappe de raquette + rebond de balle + éclat cyan */
+  .actt-btn-micro:hover .actt-mp-racket,
+  .actt-btn-micro:focus-visible .actt-mp-racket {
+    animation: acttRacketHit 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .actt-btn-micro:hover .actt-mp-ball,
+  .actt-btn-micro:focus-visible .actt-mp-ball {
+    animation: acttBallBounce 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .actt-btn-micro:hover .actt-mp-spark,
+  .actt-btn-micro:focus-visible .actt-mp-spark {
+    animation: acttImpactSpark 0.55s ease-out;
+  }
+
+  @keyframes acttRacketHit {
+    0%   { transform: rotate(0deg); }
+    25%  { transform: rotate(-18deg); }
+    55%  { transform: rotate(22deg) translateX(2px); }
+    100% { transform: rotate(0deg); }
+  }
+
+  @keyframes acttBallBounce {
+    0%   { transform: translate(0, 0) scale(1); }
+    35%  { transform: translate(-4px, 2px) scale(0.92); }
+    65%  { transform: translate(5px, -5px) scale(1.1); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+
+  @keyframes acttImpactSpark {
+    0%, 35% { opacity: 0; transform: scale(0.5); }
+    50%     { opacity: 0.95; transform: scale(1.25); }
+    100%    { opacity: 0; transform: scale(1.8); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .actt-btn-micro:hover .actt-mp-racket,
+    .actt-btn-micro:hover .actt-mp-ball,
+    .actt-btn-micro:hover .actt-mp-spark {
+      animation: none !important;
+    }
+  }
+</style>

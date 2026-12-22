@@ -22,32 +22,32 @@ export const navigation = {
 
     {
       label: "Le Club",
-      href: "#club",
+      href: "/le-club/",
     },
 
     {
       label: "Jouer",
-      href: "#jouer",
+      href: "/jouer/",
     },
 
     {
       label: "Équipes",
-      href: "#equipes",
+      href: "/equipes/",
     },
 
     {
       label: "Tarifs",
-      href: "#tarifs",
+      href: "/tarifs/",
     },
 
     {
       label: "Galerie",
-      href: "#galerie",
+      href: "/galerie/",
     },
 
     {
       label: "Contact",
-      href: "#essayer",
+      href: "/contact/",
     },
   ] satisfies NavigationItem[],
 
@@ -57,7 +57,7 @@ export const navigation = {
 
   cta: {
     label: "Venir essayer",
-    href: "#essayer",
+    href: "/contact/",
   },
 
   // -------------------------------------------------------

@@ -1,0 +1,207 @@
+---
+
+/**
+ * =========================================================
+ * ACTT — HOME PAGE
+ * =========================================================
+ */
+
+import PageLayout from "../layouts/PageLayout.astro";
+
+import VisionOSHero from "../components/VisionOSHero.astro";
+import VisionOSSection from "../components/VisionOSSection.astro";
+import VisionOSPanel from "../components/VisionOSPanel.astro";
+import VisionOSCard from "../components/VisionOSCard.astro";
+import VisionOSButton from "../components/VisionOSButton.astro";
+import VisionOSBadge from "../components/VisionOSBadge.astro";
+import VisionOSTeamCard from "../components/VisionOSTeamCard.astro";
+import VisionOSTeamsMotion from "../components/VisionOSTeamsMotion";
+import VisionOSBroadcastMotion from "../components/VisionOSBroadcastMotion";
+import VisionOSGallery from "../components/VisionOSGallery.astro";
+import VisionOSMap from "../components/VisionOSMap.astro";
+import VisionOSNewsCard from "../components/VisionOSNewsCard.astro";
+import VisionOSHommage from "../components/VisionOSHommage.astro";
+
+import { club } from "../data/club";
+import { teams } from "../data/teams";
+import { partners } from "../data/partners";
+import { pricing } from "../data/pricing";
+import { calendar, recentResults } from "../data/calendar";
+import { news } from "../data/news";
+import { standings } from "../data/standings";
+import { site } from "../config/site";
+
+// Configuration du bandeau anniversaire (passer active à false pour le masquer)
+const birthdayBanner = {
+  active: false,
+  eyebrow: "AUJOURD'HUI, ON CÉLÈBRE !",
+  name: "Hervé",
+  message: "Toute l'équipe ACTT te souhaite une superbe journée.",
+};
+
+// Génère un label de date : "Dim. 20 sept."
+const formatDateLabel = (iso: string) => {
+  const d = new Date(iso + "T12:00:00");
+  const days = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
+  const months = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}`;
+};
+
+// Tri par date, puis par équipe
+const sortedCalendar = [...calendar].sort((a, b) => {
+  if (a.date !== b.date) return a.date.localeCompare(b.date);
+  return a.team.localeCompare(b.team);
+});
+
+// Actualités triées par date décroissante (plus récentes en premier)
+const sortedNews = [...news].sort((a, b) => b.date.localeCompare(a.date));
+
+// Traite un résultat : quand le match était à l'extérieur,
+// on affiche l'adversaire en premier (convention sportive
+// "recevant — visiteur") et on inverse le score.
+const processResult = (result: any) => {
+  const isAway = result.location === "extérieur";
+
+  let leftTeam = result.team;
+  let rightTeam = result.opponent;
+  let displayScore = result.score;
+
+  if (isAway) {
+    leftTeam = result.opponent;
+    rightTeam = result.team;
+
+    const parts = String(result.score).split("-").map((s: string) => s.trim());
+    if (parts.length === 2) {
+      displayScore = `${parts[1]} - ${parts[0]}`;
+    }
+  }
+
+  return { ...result, leftTeam, rightTeam, displayScore };
+};
+
+---
+
+<PageLayout title="Équipes et résultats | Tennis de table Camphin-en-Carembault" description="Équipe 1 en D1, équipe 2 en D3 : joueurs, calendrier, résultats et classements du club de Camphin-en-Carembault.">
+  <div class="vision-subpage">
+<VisionOSSection
+    id="equipes"
+    eyebrow="ÉQUIPES"
+    title="Les équipes de l’ACTT"
+    description="Découvrez les équipes du club et leurs joueurs."
+    spacing="sm"
+  >
+    <VisionOSTeamsMotion teams={teams} client:load />
+
+    <VisionOSHommage
+      name="BRIAN dit BRYAK"
+      message="Il nous a quitté le 31/10/2025, le PING ne t’oublie pas Bryak."
+      photo="/images/club/bryak.png"
+      photoAlt="Brian, dit Bryak"
+      signature="L’ACTT"
+    />
+  </VisionOSSection>
+
+<VisionOSSection
+    id="calendrier"
+    eyebrow="CHAMPIONNAT"
+    title="Classements & Résultats"
+    description="Suivez en direct les classements, les derniers scores et les prochains rendez-vous de l'ACTT."
+    spacing="sm"
+  >
+    <VisionOSBroadcastMotion
+      standings={standings}
+      recentResults={recentResults}
+      calendar={calendar}
+      client:load
+    />
+  </VisionOSSection>
+  </div>
+</PageLayout>
+
+<script>
+  // Scroll précis vers les ancres (#id ou /#id) avec compensation exacte de la navbar
+  // (sans marge résiduelle) et double recalage pour absorber les images lazy.
+  const scrollToTarget = (target: HTMLElement, smooth = true) => {
+    const header = document.querySelector<HTMLElement>("header, nav");
+    let offset = 0;
+
+    if (header) {
+      const pos = getComputedStyle(header).position;
+      if (pos === "fixed" || pos === "sticky") {
+        offset = Math.floor(header.getBoundingClientRect().height);
+      }
+    }
+
+    const top = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - offset));
+    window.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+  };
+
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href") ?? "";
+      const hashIndex = href.indexOf("#");
+      if (hashIndex === -1) return;
+
+      const id = href.slice(hashIndex + 1);
+      if (!id) return;
+
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      e.preventDefault();
+      history.pushState(null, "", `#${id}`);
+      scrollToTarget(target, true);
+
+      // Recalages successifs si des images lazy chargent pendant le défilement
+      window.setTimeout(() => scrollToTarget(target, true), 350);
+      window.setTimeout(() => scrollToTarget(target, true), 750);
+    });
+  });
+
+  // Filtre le calendrier : n'affiche que les 4 prochains matchs.
+  const list = document.querySelector<HTMLElement>("[data-calendar-list]");
+
+  if (list) {
+    const today = (() => {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    })();
+
+    const items = Array.from(
+      list.querySelectorAll<HTMLElement>(".calendar-item[data-date]")
+    );
+
+    items.sort((a, b) => {
+      const dateA = a.dataset.date ?? "";
+      const dateB = b.dataset.date ?? "";
+      if (dateA !== dateB) return dateA.localeCompare(dateB);
+      return (a.dataset.team ?? "").localeCompare(b.dataset.team ?? "");
+    });
+
+    items.forEach((item) => list.appendChild(item));
+
+    const upcoming = items.filter(
+      (item) => (item.dataset.date ?? "") >= today
+    );
+    const next4 = upcoming.slice(0, 4);
+    const visibleSet = new Set(next4);
+
+    items.forEach((item) => {
+      if (visibleSet.has(item)) {
+        item.hidden = false;
+      } else {
+        item.hidden = true;
+      }
+    });
+
+    if (upcoming.length === 0) {
+      const emptyMsg = document.querySelector<HTMLElement>(
+        "[data-calendar-empty]"
+      );
+      if (emptyMsg) emptyMsg.hidden = false;
+    }
+  }
+</script>

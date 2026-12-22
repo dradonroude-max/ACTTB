@@ -1,4 +1,5 @@
 ---
+import VisionOSHeroLogoMotion from "./VisionOSHeroLogoMotion";
 /**
  * =========================================================
  * ACTT — HERO
@@ -42,7 +43,7 @@ const {
   secondaryCtaLabel,
   secondaryCtaHref = "#about",
 
-  image = "/images/logo/logoactt.png",
+  image = "/images/logo/logoactt.webp",
   imageAlt = "ACTT — Camphin-en-Carembault Tennis de Table",
 
   badge,
@@ -225,45 +226,9 @@ const titleLines = (title.match(/[^.!?]+[.!?]?/g) ?? [title])
           ></div>
 
 
-          <div class="actt-logo-wrapper">
-
-            <div
-              class="actt-logo-aura"
-              aria-hidden="true"
-            ></div>
-
-            <img
-              class="actt-hero-logo"
-              src={image}
-              alt={imageAlt}
-              width="520"
-              height="520"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            />
-
+                    <div class="actt-logo-wrapper">
+            <VisionOSHeroLogoMotion client:load src={image} alt={imageAlt} />
           </div>
-
-
-          <div
-            class="actt-hero-burst"
-            aria-hidden="true"
-          ></div>
-
-
-          <div
-            class="actt-color-signature"
-            aria-hidden="true"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-
-
-        </div>
-
 
         <slot name="visual" />
 
@@ -273,6 +238,7 @@ const titleLines = (title.match(/[^.!?]+[.!?]?/g) ?? [title])
 
   </div>
 
+  </div>
 </section>
 
 
@@ -1221,5 +1187,4 @@ const titleLines = (title.match(/[^.!?]+[.!?]?/g) ?? [title])
   }
 
 }
-
 </style>

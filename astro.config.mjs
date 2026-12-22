@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
 
 // URL de production
 const SITE_URL = 'https://camphin-en-carembault-actt.fr';
@@ -15,13 +16,14 @@ export default defineConfig({
   // Force l'utilisation de la barre oblique finale (ex: /mentions-legales/)
   // pour s'aligner sur le comportement par défaut de Cloudflare Pages.
   // Cela évite les erreurs de redirection dans Google Search Console.
-  trailingSlash: 'always',
+  trailingSlash: "ignore",
 
   // ---------------------------------------------------------
   // INTÉGRATIONS
   // ---------------------------------------------------------
 
   integrations: [
+    react(),
     sitemap({
       // Politique de confidentialité exclue de l'indexation
       filter: (page) => !page.includes('/politique-confidentialite'),
@@ -56,5 +58,11 @@ export default defineConfig({
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'viewport',
+  },
+
+  vite: {
+    optimizeDeps: {
+      include: ['react', 'react-dom', 'react-dom/client', 'framer-motion'],
+    },
   },
 });

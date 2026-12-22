@@ -1,0 +1,37 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import VisionOSSection from "../components/VisionOSSection.astro";
+import VisionOSCard from "../components/VisionOSCard.astro";
+---
+
+<PageLayout
+  title="Jouer à l’ACTT"
+  description="Les différentes pratiques du club : jeunes, loisir et compétition."
+>
+  <VisionOSSection
+    id="jouer"
+    eyebrow="JOUER"
+    title="Jouer à l’ACTT"
+    description="Les différentes pratiques du club."
+    spacing="sm"
+  >
+    <div class="vision-grid-3">
+      <VisionOSCard
+        title="Jeunes"
+        description="Dès le plus jeune âge, on apprend les bases, on progresse à son rythme et on se fait des copains."
+        badge="Dès le plus jeune âge"
+        variant="glass"
+      />
+      <VisionOSCard
+        title="Loisir"
+        description="Jouer pour le plaisir, sans pression ni classement. À son rythme, quand on veut."
+        badge="Pour le plaisir"
+      />
+      <VisionOSCard
+        title="Compétition"
+        description="Des équipes engagées en championnat, un esprit collectif, une vraie progression sportive."
+        badge="En championnat"
+      />
+    </div>
+  </VisionOSSection>
+</PageLayout>

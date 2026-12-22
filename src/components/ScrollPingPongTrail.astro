@@ -1,0 +1,153 @@
+---
+// Trajectoire lumineuse + balle de ping-pong qui suit le scroll
+// 0 dépendance, actif uniquement sur grand écran (>= 1100px)
+---
+
+<div class="pingpong-scroll-rail" id="pingpong-scroll-rail" aria-hidden="true">
+  <svg
+    class="pingpong-rail-svg"
+    viewBox="0 0 64 1000"
+    preserveAspectRatio="none"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient id="trailCyanGrad" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2" />
+        <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#10b981" stop-opacity="1" />
+      </linearGradient>
+
+      <filter id="ballGlow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="4" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Guide discret en arrière-plan -->
+    <path
+      class="trail-bg"
+      d="M32 20 Q56 120 12 220 T52 420 T12 620 T52 820 Q32 910 32 980"
+      stroke="rgba(125, 211, 252, 0.14)"
+      stroke-width="2"
+      stroke-dasharray="4 8"
+      stroke-linecap="round"
+    />
+
+    <!-- Trajectoire lumineuse qui se dessine au scroll -->
+    <path
+      id="pingpong-trail-active"
+      class="trail-active"
+      d="M32 20 Q56 120 12 220 T52 420 T12 620 T52 820 Q32 910 32 980"
+      stroke="url(#trailCyanGrad)"
+      stroke-width="2.6"
+      stroke-linecap="round"
+    />
+
+    <!-- Points de rebond -->
+    <circle cx="12" cy="220" r="3" fill="rgba(56, 189, 248, 0.45)" />
+    <circle cx="52" cy="420" r="3" fill="rgba(56, 189, 248, 0.45)" />
+    <circle cx="12" cy="620" r="3" fill="rgba(16, 185, 129, 0.45)" />
+    <circle cx="52" cy="820" r="3" fill="rgba(16, 185, 129, 0.45)" />
+
+    <!-- Balle de ping-pong lumineuse -->
+    <g id="pingpong-scroll-ball" filter="url(#ballGlow)" transform="translate(32, 20)">
+      <circle r="7.5" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.5" />
+      <circle cx="-2.2" cy="-2.2" r="2.2" fill="#ffffff" opacity="0.9" />
+    </g>
+  </svg>
+</div>
+
+<script>
+  const updateScrollTrail = () => {
+    const rail = document.getElementById("pingpong-scroll-rail");
+    const path = document.getElementById("pingpong-trail-active") as SVGPathElement | null;
+    const ball = document.getElementById("pingpong-scroll-ball");
+    if (!rail || !path || !ball) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rail.style.opacity = "0";
+      return;
+    }
+
+    const totalLength = path.getTotalLength();
+    path.style.strokeDasharray = `${totalLength}`;
+
+    const maxScroll = Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight
+    ) - window.innerHeight;
+
+    if (maxScroll <= 80) {
+      rail.style.opacity = "0";
+      return;
+    }
+
+    rail.style.opacity = "1";
+    const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    const drawLength = totalLength * progress;
+
+    path.style.strokeDashoffset = `${totalLength - drawLength}`;
+    const pt = path.getPointAtLength(drawLength);
+    ball.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+  };
+
+  if (!(window as any).__pingpongTrailInit) {
+    (window as any).__pingpongTrailInit = true;
+    let ticking = false;
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          updateScrollTrail();
+        });
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    document.addEventListener("astro:page-load", () => {
+      requestAnimationFrame(updateScrollTrail);
+    });
+  }
+
+  updateScrollTrail();
+</script>
+
+<style>
+  .pingpong-scroll-rail {
+    position: fixed;
+    top: 96px;
+    right: 14px;
+    width: 48px;
+    height: calc(100vh - 130px);
+    pointer-events: none;
+    z-index: 30;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    display: none;
+  }
+
+  @media (min-width: 1100px) {
+    .pingpong-scroll-rail {
+      display: block;
+    }
+  }
+
+  .pingpong-rail-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pingpong-scroll-rail {
+      display: none !important;
+    }
+  }
+</style>

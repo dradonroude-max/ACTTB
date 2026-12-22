@@ -1,4 +1,11 @@
 ---
+import MicroInteractions from "../components/MicroInteractions.astro";
+import LiquidGlassBg from "../components/LiquidGlassBg.astro";
+import VisionOSScrollFX from "../components/VisionOSScrollFX.astro";
+import SantaSleigh from "../components/SantaSleigh.astro";
+import ScrollPingPongTrail from "../components/ScrollPingPongTrail.astro";
+import { ClientRouter } from "astro:transitions";
+import "../styles/sections.css";
 /**
  * =========================================================
  * VISIONOS — BASE LAYOUT
@@ -29,9 +36,7 @@ const socialImage = new URL(image, site.url);
 const themeName = theme.active;
 
 const fullTitle =
-  title === site.seo.title
-    ? title
-    : `${title} — ${site.name}`;
+  (title === site.seo.title || title.includes("|") || title.includes(site.name)) ? title : `${title} — ${site.name}`;
 
 // Nom complet du club pour OG site_name
 const fullSiteName =
@@ -40,6 +45,7 @@ const fullSiteName =
 // ---------------------------------------------------------
 // SCHEMA.ORG — SPORTS CLUB (enrichi)
 // ---------------------------------------------------------
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SportsClub",
@@ -289,10 +295,12 @@ const structuredData = {
 
     <slot name="head" />
 
-  </head>
+    <ClientRouter />
+</head>
 
   <body>
-<slot />
+
+    <slot />
 
     <!-- =================================================
          PROGRESSIVE ENHANCEMENT
@@ -302,6 +310,11 @@ const structuredData = {
       import "../scripts/visionos-effects.js";
     </script>
 
+      <SantaSleigh />
+      <ScrollPingPongTrail />
+      <VisionOSScrollFX />
+      <LiquidGlassBg />
+      <MicroInteractions />
   </body>
 
 </html>

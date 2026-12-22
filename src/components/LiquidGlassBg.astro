@@ -1,0 +1,160 @@
+---
+// Fond "verre liquide" réactif (100 % GPU, 0 dépendance, compatible tous navigateurs)
+---
+
+<div class="liquid-glass-bg" id="liquid-glass-bg" aria-hidden="true">
+  <span class="liquid-orb liquid-orb--blue"></span>
+  <span class="liquid-orb liquid-orb--cyan"></span>
+  <span class="liquid-orb liquid-orb--emerald"></span>
+  <span class="liquid-cursor-glow" id="liquid-cursor-glow"></span>
+</div>
+
+<script>
+  const initLiquidCursor = () => {
+    const glow = document.getElementById("liquid-cursor-glow");
+    if (!glow) return;
+
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isFinePointer || reducedMotion) return;
+
+    if ((window as any).__acttLiquidInit) return;
+    (window as any).__acttLiquidInit = true;
+
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.35;
+    let currentX = targetX;
+    let currentY = targetY;
+    let active = false;
+
+    window.addEventListener(
+      "pointermove",
+      (e: PointerEvent) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!active) {
+          active = true;
+          const el = document.getElementById("liquid-cursor-glow");
+          if (el) el.style.opacity = "1";
+        }
+      },
+      { passive: true }
+    );
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.06;
+      currentY += (targetY - currentY) * 0.06;
+      const el = document.getElementById("liquid-cursor-glow");
+      if (el) {
+        el.style.transform = `translate3d(${currentX - 260}px, ${currentY - 260}px, 0)`;
+      }
+      requestAnimationFrame(tick);
+    };
+
+    requestAnimationFrame(tick);
+  };
+
+  document.addEventListener("astro:page-load", initLiquidCursor);
+  if (document.readyState === "complete") {
+    initLiquidCursor();
+  } else {
+    window.addEventListener("load", initLiquidCursor, { once: true });
+  }
+</script>
+
+<style is:global>
+  
+
+  .liquid-glass-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .liquid-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.32;
+    will-change: transform;
+  }
+
+  .liquid-orb--blue {
+    width: 58vw;
+    height: 58vw;
+    max-width: 780px;
+    max-height: 780px;
+    top: -18%;
+    left: -12%;
+    background: radial-gradient(circle, rgba(29, 78, 216, 0.85) 0%, rgba(15, 23, 42, 0) 70%);
+    animation: liquidDriftA 22s ease-in-out infinite alternate;
+  }
+
+  .liquid-orb--cyan {
+    width: 48vw;
+    height: 48vw;
+    max-width: 680px;
+    max-height: 680px;
+    top: 22%;
+    right: -14%;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.72) 0%, rgba(15, 23, 42, 0) 70%);
+    animation: liquidDriftB 26s ease-in-out infinite alternate;
+  }
+
+  .liquid-orb--emerald {
+    width: 44vw;
+    height: 44vw;
+    max-width: 620px;
+    max-height: 620px;
+    bottom: -18%;
+    left: 24%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.52) 0%, rgba(15, 23, 42, 0) 70%);
+    animation: liquidDriftC 28s ease-in-out infinite alternate;
+  }
+
+  /* Halo subtil qui suit le curseur derrière les cartes en verre */
+  .liquid-cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(56, 189, 248, 0.16) 0%,
+      rgba(16, 185, 129, 0.08) 38%,
+      rgba(15, 23, 42, 0) 70%
+    );
+    filter: blur(45px);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    will-change: transform;
+  }
+
+  @keyframes liquidDriftA {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(9vw, 7vh, 0) scale(1.14); }
+  }
+
+  @keyframes liquidDriftB {
+    0%   { transform: translate3d(0, 0, 0) scale(1.06); }
+    100% { transform: translate3d(-10vw, 10vh, 0) scale(0.92); }
+  }
+
+  @keyframes liquidDriftC {
+    0%   { transform: translate3d(0, 0, 0) scale(0.95); }
+    100% { transform: translate3d(8vw, -9vh, 0) scale(1.12); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .liquid-orb {
+      animation: none;
+    }
+    .liquid-cursor-glow {
+      display: none;
+    }
+  }
+</style>

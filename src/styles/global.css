@@ -546,3 +546,648 @@ footer {
 #galerie .vision-section-description {
   color: #45617f;
 }
+
+/* =========================================================
+   FOND BLEU NUIT (#JOUER) SUR TOUTES LES SECTIONS
+   ========================================================= */
+html,
+html body,
+html body main,
+html body .vision-subpage,
+html body section:not(.visionos-hero),
+html body :is(#club, #jouer, #equipes, #actualites, #calendrier, #classements, #partenaires, #tarifs, #essayer, #galerie) {
+  background: var(--actt-navy) !important;
+  background-color: var(--actt-navy) !important;
+  background-image: none !important;
+  color: var(--actt-light);
+}
+
+html body :is(#club, #jouer, #equipes, #actualites, #calendrier, #classements, #partenaires, #tarifs, #essayer, #galerie) .vision-section-eyebrow {
+  color: var(--actt-cyan) !important;
+}
+
+html body :is(#club, #jouer, #equipes, #actualites, #calendrier, #classements, #partenaires, #tarifs, #essayer, #galerie) .vision-section-title {
+  color: var(--actt-light) !important;
+}
+
+html body :is(#club, #jouer, #equipes, #actualites, #calendrier, #classements, #partenaires, #tarifs, #essayer, #galerie) .vision-section-description {
+  color: rgba(248, 250, 252, 0.72) !important;
+}
+
+/* =========================================================
+   ANTI-DÉBORDEMENT HORIZONTAL (FIX SCROLLBAR BAS)
+   ========================================================= */
+html,
+body {
+  overflow-x: clip !important;
+  max-width: 100% !important;
+}
+
+/* =========================================================
+   EFFETS VISIONOS (LUEUR, BARRE DE PROGRESSION, GUIRLANDE)
+   ========================================================= */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--actt-cyan, #38bdf8), var(--actt-green, #22c55e));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.vision-ambient-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  margin-left: -210px;
+  margin-top: -210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+.vision-ambient-glow.is-active {
+  opacity: 1;
+}
+
+.vision-christmas-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 48px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 25;
+  overflow: hidden;
+}
+
+.vision-christmas-bulb {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: var(--drop, 14px);
+  background: var(--bulb-color, #fde68a);
+  box-shadow: 0 0 10px 2px var(--bulb-color, #fde68a);
+  animation: visionTwinkle var(--twinkle-dur, 3s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+}
+
+@keyframes visionTwinkle {
+  0% { opacity: 0.35; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1.15); }
+}
+
+/* =========================================================
+   CADRES / CARTES EN BLEU VERRE CONTRASTÉ (SITE COMPLET)
+   ========================================================= */
+:is(
+  .vision-panel,
+  .visionos-panel,
+  .club-panel,
+  .visionos-card,
+  .vision-card,
+  .vision-pricing-card,
+  .vision-partner-card,
+  .calendrier-card,
+  .standings-card,
+  .team-card,
+  .hommage-card,
+  .essayer-card,
+  .inscription-card,
+  .club-card,
+  .actu-card
+) {
+  background: rgba(14, 30, 58, 0.78) !important;
+  background-color: rgba(14, 30, 58, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(34, 197, 94, 0.42) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 18px rgba(34, 197, 94, 0.15) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Titres, chiffres et éléments mis en avant en blanc pur */
+:is(
+  .vision-panel,
+  .visionos-panel,
+  .club-panel,
+  .visionos-card,
+  .vision-card,
+  .vision-pricing-card,
+  .vision-partner-card,
+  .calendrier-card,
+  .standings-card,
+  .team-card,
+  .hommage-card,
+  .essayer-card,
+  .inscription-card,
+  .club-card,
+  .actu-card
+) :is(h2, h3, h4, strong, th, .club-tagline, .vision-pricing-price, .team-name) {
+  color: #ffffff !important;
+}
+
+/* Paragraphes, listes et tableaux en blanc-gris très lisible (sans toucher aux badges/boutons) */
+:is(
+  .vision-panel,
+  .visionos-panel,
+  .club-panel,
+  .visionos-card,
+  .vision-card,
+  .vision-pricing-card,
+  .vision-partner-card,
+  .calendrier-card,
+  .standings-card,
+  .team-card,
+  .hommage-card,
+  .essayer-card,
+  .inscription-card,
+  .club-card,
+  .actu-card
+) :is(p, li, td, .club-story) {
+  color: #e2e8f0 !important;
+}
+
+/* Bordures fines pour les tableaux (classements / calendrier) */
+:is(.standings-card, .calendrier-card) :is(th, td) {
+  border-color: rgba(56, 189, 248, 0.18) !important;
+}
+
+/* =========================================================
+   CORRECTIFS CONTRASTE ÉQUIPES & CALENDRIER
+   ========================================================= */
+/* Noms des joueurs, titres et badges dans les cartes Équipes */
+.team-card span,
+.team-card div {
+  color: #f8fafc !important;
+}
+
+.team-card [class*="role"],
+.team-card [class*="badge"],
+.team-card [class*="count"] {
+  color: #7dd3fc !important;
+}
+
+/* Noms des matchs et textes dans les cartes Calendrier */
+.calendrier-card span,
+.calendrier-card div {
+  color: #f8fafc !important;
+}
+
+.calendrier-card [class*="date"],
+.calendrier-card [class*="meta"],
+.calendrier-card [class*="sub"] {
+  color: #94a3b8 !important;
+}
+
+/* =========================================================
+   CARTE HOMMAGE EN BLEU VERRE CONTRASTÉ
+   ========================================================= */
+.hommage {
+  background: rgba(14, 30, 58, 0.78) !important;
+  background-color: rgba(14, 30, 58, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(34, 197, 94, 0.42) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 18px rgba(34, 197, 94, 0.15) !important;
+}
+
+.hommage-eyebrow {
+  color: var(--actt-cyan, #38bdf8) !important;
+}
+
+.hommage-name {
+  color: #ffffff !important;
+}
+
+.hommage-message {
+  color: #e2e8f0 !important;
+}
+
+.hommage-signature {
+  color: #94a3b8 !important;
+}
+
+/* =========================================================
+   CORRECTIFS CONTRASTE TARIFS (TITRES & PASTILLE HORAIRES)
+   ========================================================= */
+.vision-pricing-card [class*="title"],
+.vision-pricing-card [class*="label"],
+.vision-pricing-card [class*="name"],
+.vision-pricing-card h3 {
+  color: var(--actt-cyan, #38bdf8) !important;
+}
+
+.vision-pricing-card [class*="schedule"],
+.vision-pricing-card [class*="horaire"],
+.vision-pricing-card [class*="time"],
+.vision-pricing-card [class*="pill"],
+.vision-pricing-card [class*="badge"] {
+  background: rgba(56, 189, 248, 0.14) !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+/* =========================================================
+   BLOC TÉLÉCHARGEMENT INSCRIPTION EN BLEU VERRE
+   ========================================================= */
+.inscription-panel {
+  background: rgba(14, 30, 58, 0.78) !important;
+  background-color: rgba(14, 30, 58, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(34, 197, 94, 0.42) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 18px rgba(34, 197, 94, 0.15) !important;
+  color: #e2e8f0 !important;
+}
+
+.inscription-panel p,
+.inscription-panel dd,
+.inscription-panel div {
+  color: #e2e8f0 !important;
+}
+
+/* Texte Paiement (span hors bouton PDF) */
+[class*="inscription"] span:not(a span) {
+  color: #e2e8f0 !important;
+}
+
+.inscription-panel dt,
+.inscription-panel h3,
+.inscription-panel h4,
+.inscription-panel [class*="label"],
+.inscription-panel [class*="title"] {
+  color: var(--actt-cyan, #38bdf8) !important;
+}
+
+.inscription-panel a:not([href$=".pdf"]) {
+  color: #7dd3fc !important;
+}
+
+.inscription-panel hr,
+.inscription-panel [class*="divider"],
+.inscription-panel [class*="meta"],
+.inscription-panel [class*="infos"] {
+  border-color: rgba(56, 189, 248, 0.2) !important;
+}
+
+/* =========================================================
+   CENTRAGE OPTIQUE PAIEMENT / CONTACT SOUS LE BOUTON VERT
+   ========================================================= */
+.inscription-info-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 2rem 4.5rem !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+}
+
+/* =========================================================
+   BADGE DÉFAITE PLUS VISIBLE (CALENDRIER / RÉSULTATS)
+   ========================================================= */
+.calendrier-card :is(
+  [class*="defaite"],
+  [class*="defeat"],
+  [class*="loss"],
+  [class*="lose"],
+  [class*="perdu"],
+  [class*="is-loss"],
+  [class*="is-defeat"]
+) {
+  background: rgba(239, 68, 68, 0.24) !important;
+  border: 1px solid rgba(248, 113, 113, 0.6) !important;
+  color: #fee2e2 !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.2) !important;
+}
+
+
+/* =========================================================
+   CARTES ACTUALITÉS EN BLEU VERRE + CONTOUR VERT
+   ========================================================= */
+article.news-card,
+article.news-card.news-card--halloween {
+  background: rgba(14, 30, 58, 0.78) !important;
+  background-color: rgba(14, 30, 58, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(34, 197, 94, 0.42) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 18px rgba(34, 197, 94, 0.15) !important;
+  color: #e2e8f0 !important;
+}
+
+article.news-card :is([class*="body"], [class*="content"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+article.news-card :is(h2, h3, h4, strong, [class*="title"]) {
+  color: #ffffff !important;
+}
+
+article.news-card :is(p, li, [class*="text"], [class*="desc"]) {
+  color: #e2e8f0 !important;
+}
+
+article.news-card :is(time, [class*="date"]) {
+  color: var(--actt-cyan, #38bdf8) !important;
+}
+
+article.news-card :is([class*="author"], [class*="signature"]) {
+  color: #94a3b8 !important;
+}
+
+article.news-card .vision-badge {
+  background: rgba(34, 197, 94, 0.2) !important;
+  border: 1px solid rgba(34, 197, 94, 0.45) !important;
+  color: #86efac !important;
+}
+
+/* =========================================================
+   FINITION PASTILLES VERRE + NEIGE DERRIÈRE LES CARTES
+   ========================================================= */
+/* 1. Pastilles / badges en verre translucide harmonisé */
+#club :is([class*="badge"], [class*="pill"], [class*="tag"]),
+.vision-panel :is([class*="badge"], [class*="pill"], [class*="tag"]),
+.club-panel :is([class*="badge"], [class*="pill"], [class*="tag"]) {
+  background: rgba(56, 189, 248, 0.14) !important;
+  background-color: rgba(56, 189, 248, 0.14) !important;
+  border: 1px solid rgba(34, 197, 94, 0.35) !important;
+  color: #e0f2fe !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+#club :is([class*="badge"], [class*="pill"], [class*="tag"]) * {
+  color: #e0f2fe !important;
+}
+
+/* 2. Neige / particules d'ambiance derrière les cartes et textes */
+
+
+main,
+section,
+.vision-panel,
+.visionos-panel,
+.club-panel,
+article.news-card,
+.hommage,
+.calendrier-card,
+.standings-card,
+.team-card,
+.vision-pricing-card {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   CORRECTION TAGLINE CARTE GAUCHE + VISIBILITÉ NEIGE
+   ========================================================= */
+/* Retire l'effet pastille/fond sur la tagline principale de la carte */
+#club .club-tagline,
+.club-panel .club-tagline {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Remet la neige visible tout en restant derrière les cartes et textes */
+
+
+main,
+.vision-panel,
+.visionos-panel,
+.club-panel,
+article.news-card,
+.hommage,
+.calendrier-card,
+.standings-card,
+.team-card,
+.vision-pricing-card {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   NETTOYAGE BORDURES INTERNES DANS LES PASTILLES
+   ========================================================= */
+#club :is([class*="badge"], [class*="pill"], [class*="tag"]) *,
+.club-panel :is([class*="badge"], [class*="pill"], [class*="tag"]) *,
+.vision-panel :is([class*="badge"], [class*="pill"], [class*="tag"]) * {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* =========================================================
+   PASTILLES VERRE TRANSMUCIDE PROPRE (SANS FOND OPAQUE INTERNE)
+   ========================================================= */
+#club :is([class*="badge"], [class*="pill"], [class*="tag"]),
+.club-panel :is([class*="badge"], [class*="pill"], [class*="tag"]),
+.vision-panel :is([class*="badge"], [class*="pill"], [class*="tag"]) {
+  background: rgba(56, 189, 248, 0.12) !important;
+  background-color: rgba(56, 189, 248, 0.12) !important;
+  border: 1px solid rgba(34, 197, 94, 0.35) !important;
+  color: #e0f2fe !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  box-shadow: none !important;
+}
+
+#club :is([class*="badge"], [class*="pill"], [class*="tag"]) *,
+#club :is([class*="badge"], [class*="pill"], [class*="tag"])::before,
+#club :is([class*="badge"], [class*="pill"], [class*="tag"])::after,
+.club-panel :is([class*="badge"], [class*="pill"], [class*="tag"]) *,
+.vision-panel :is([class*="badge"], [class*="pill"], [class*="tag"]) * {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #e0f2fe !important;
+}
+
+/* =========================================================
+   SUPPRESSION CADRE SUR .club-tagline
+   ========================================================= */
+.club-tagline,
+#club .club-tagline,
+.club-panel .club-tagline {
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* =========================================================
+   FIX FINAL VISIONOSBADGE (.vision-badge & .vision-badge-label)
+   ========================================================= */
+.vision-badge,
+.vision-badge.vision-badge-default,
+.vision-badge.vision-badge-primary,
+.vision-badge.vision-badge-success,
+.vision-badge.vision-badge-warning,
+:is(#club, .club-panel, .vision-panel) .vision-badge,
+:is(#club, .club-panel, .vision-panel) .vision-badge-primary,
+:is(#club, .club-panel, .vision-panel) .vision-badge-success {
+  background: rgba(14, 30, 58, 0.78) !important;
+  background-color: rgba(14, 30, 58, 0.78) !important;
+  border: 1px solid rgba(34, 197, 94, 0.42) !important;
+  color: #f8fafc !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: none !important;
+}
+
+.vision-badge-label,
+.vision-badge-icon,
+.vision-badge > *,
+:is(#club, .club-panel, .vision-panel) .vision-badge > * {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #f8fafc !important;
+}
+
+
+
+/* =========================================================
+   NEIGE (.vision-hero-snow) + NAVBAR FIXE + EYEBROW LE CLUB
+   ========================================================= */
+html body canvas.vision-hero-snow {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  background: transparent !important;
+  z-index: 9990 !important;
+  opacity: 0.85 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+
+html body header.vision-navbar,
+html body .vision-navbar,
+html body .visionos-navbar {
+  z-index: 9999 !important;
+}
+
+/* Force "LE CLUB" identique aux autres eyebrows (sans rectangle) */
+html body section#club .vision-section-eyebrow,
+html body section#club .vision-section-eyebrow > span:not(.vision-section-eyebrow-dot) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--actt-cyan, #38bdf8) !important;
+}
+
+html body section#club .vision-section-eyebrow-dot {
+  background: var(--vision-color-accent, #22c55e) !important;
+  background-color: var(--vision-color-accent, #22c55e) !important;
+  border: none !important;
+}
+
+/* =========================================================
+   CENTRAGE EN-TÊTES ACCUEIL (ACTUALITÉS, ETC.)
+   ========================================================= */
+:is(#actualites, #calendrier, #classements) .vision-section-header {
+  text-align: center !important;
+  align-items: center !important;
+  margin-inline: auto !important;
+}
+
+:is(#actualites, #calendrier, #classements) .vision-section-title,
+:is(#actualites, #calendrier, #classements) .vision-section-description {
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+/* ALIGNEMENT HAUT DE PAGE SOUS LA NAVBAR */
+main.vision-main > .vision-section:first-child,
+main.vision-main > .vision-subpage > .vision-section:first-child,
+main.vision-main > .vision-subpage > section:first-child {
+  padding-top: 2rem !important;
+  margin-top: 0 !important;
+}
+/* PAGES LÉGALES (THÈME SOMBRE VISIONOS) */
+html body section.legal-page {
+  color: rgba(226, 232, 240, 0.88) !important;
+  padding-top: 2rem !important;
+}
+
+html body section.legal-page h1,
+html body section.legal-page h2,
+html body section.legal-page h3,
+html body section.legal-page .legal-title,
+html body section.legal-page strong {
+  color: #f8fafc !important;
+}
+
+html body section.legal-page p,
+html body section.legal-page li,
+html body section.legal-page .legal-description {
+  color: rgba(226, 232, 240, 0.85) !important;
+}
+
+html body section.legal-page a {
+  color: var(--actt-cyan, #38bdf8) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html body section.legal-page a:hover {
+  color: #7dd3fc !important;
+}
+/* === VISIONOS-SCROLLBAR === */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) #061328;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #061328;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.45), rgba(16, 185, 129, 0.45));
+  border-radius: 999px;
+  border: 2px solid #061328;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.8), rgba(16, 185, 129, 0.8));
+}

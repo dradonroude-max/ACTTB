@@ -1,0 +1,186 @@
+---
+
+/**
+ * =========================================================
+ * ACTT — HOME PAGE
+ * =========================================================
+ */
+
+import PageLayout from "../layouts/PageLayout.astro";
+
+import VisionOSHero from "../components/VisionOSHero.astro";
+import VisionOSSection from "../components/VisionOSSection.astro";
+import VisionOSPanel from "../components/VisionOSPanel.astro";
+import VisionOSCard from "../components/VisionOSCard.astro";
+import VisionOSButton from "../components/VisionOSButton.astro";
+import VisionOSBadge from "../components/VisionOSBadge.astro";
+import VisionOSTeamCard from "../components/VisionOSTeamCard.astro";
+import VisionOSGallery from "../components/VisionOSGallery.astro";
+import VisionOSMap from "../components/VisionOSMap.astro";
+import VisionOSNewsCard from "../components/VisionOSNewsCard.astro";
+import VisionOSHommage from "../components/VisionOSHommage.astro";
+
+import { club } from "../data/club";
+import { teams } from "../data/teams";
+import { partners } from "../data/partners";
+import { pricing } from "../data/pricing";
+import { calendar, recentResults } from "../data/calendar";
+import { news } from "../data/news";
+import { standings } from "../data/standings";
+import { site } from "../config/site";
+
+// Configuration du bandeau anniversaire (passer active à false pour le masquer)
+const birthdayBanner = {
+  active: false,
+  eyebrow: "AUJOURD'HUI, ON CÉLÈBRE !",
+  name: "Hervé",
+  message: "Toute l'équipe ACTT te souhaite une superbe journée.",
+};
+
+// Génère un label de date : "Dim. 20 sept."
+const formatDateLabel = (iso: string) => {
+  const d = new Date(iso + "T12:00:00");
+  const days = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
+  const months = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}`;
+};
+
+// Tri par date, puis par équipe
+const sortedCalendar = [...calendar].sort((a, b) => {
+  if (a.date !== b.date) return a.date.localeCompare(b.date);
+  return a.team.localeCompare(b.team);
+});
+
+// Actualités triées par date décroissante (plus récentes en premier)
+const sortedNews = [...news].sort((a, b) => b.date.localeCompare(a.date));
+
+// Traite un résultat : quand le match était à l'extérieur,
+// on affiche l'adversaire en premier (convention sportive
+// "recevant — visiteur") et on inverse le score.
+const processResult = (result: any) => {
+  const isAway = result.location === "extérieur";
+
+  let leftTeam = result.team;
+  let rightTeam = result.opponent;
+  let displayScore = result.score;
+
+  if (isAway) {
+    leftTeam = result.opponent;
+    rightTeam = result.team;
+
+    const parts = String(result.score).split("-").map((s: string) => s.trim());
+    if (parts.length === 2) {
+      displayScore = `${parts[1]} - ${parts[0]}`;
+    }
+  }
+
+  return { ...result, leftTeam, rightTeam, displayScore };
+};
+
+---
+
+<PageLayout title="Le Club — ACTT">
+  <div class="vision-subpage">
+<VisionOSSection
+    id="club"
+    eyebrow="LE CLUB"
+    title="Camphin en Carembault Tennis de Table"
+    description="Un club de tennis de table à Camphin-en-Carembault, dans un esprit ouvert et collectif."
+    spacing="sm"
+  >
+    <div class="vision-grid-2 club-panels">
+
+      <VisionOSPanel depth="raised" padding="lg" class="club-panel club-panel-primary">
+        <VisionOSBadge label="Notre histoire" variant="primary" />
+        <p class="club-tagline">{club.tagline}</p>
+        <div class="club-story">
+          {club.story.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="club-story-signature">{club.storySignature}</p>
+        </div>
+
+        <div class="club-bureau">
+          <span class="club-bureau-title">Le bureau</span>
+          <ul class="club-bureau-list">
+            {club.bureau.map((member) => (
+              <li class="club-bureau-item">
+                <span class="club-bureau-role">{member.role}</span>
+                <span class="club-bureau-name">{member.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </VisionOSPanel>
+
+      <VisionOSPanel depth="floating" padding="lg" class="club-panel club-panel-secondary">
+        <VisionOSBadge label="Juin 2020 - COVID 😢 - Jour 1 pour le ping à Camphin" variant="success" />
+        <figure class="club-photo">
+          <img
+            src="/images/club/salle-omnisports.jpg"
+            alt="La salle omnisports de Camphin-en-Carembault, où s'entraîne l'ACTT"
+            width="720"
+            height="960"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <VisionOSButton label="Découvrir le club" href="/contact/" variant="outline" />
+      </VisionOSPanel>
+
+    </div>
+  </VisionOSSection>
+
+<VisionOSSection
+    id="partenaires"
+    eyebrow="PARTENAIRES"
+    title="Nos partenaires"
+    description="Les partenaires qui accompagnent l’ACTT."
+    align="center"
+    spacing="sm"
+  >
+    {partners.length > 0 ? (
+      <ul class="vision-partners-grid">
+        {partners.map((partner) => (
+          <li class="vision-partner-item">
+            {partner.href ? (
+              <a
+                class:list={[
+                  "vision-partner-card",
+                  "vision-partner-card-link",
+                  partner.size === "large" && "vision-partner-card-large",
+                  partner.size === "xl" && "vision-partner-card-xl",
+                  partner.size === "xxl" && "vision-partner-card-xxl",
+                ]}
+                href={partner.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={partner.name}
+              >
+                <span class="vision-partner-logo">
+                  <img src={partner.logo} alt={partner.name} width="200" height="80" loading="lazy" decoding="async" />
+                </span>
+              </a>
+            ) : (
+              <div
+                class:list={[
+                  "vision-partner-card",
+                  partner.size === "large" && "vision-partner-card-large",
+                  partner.size === "xl" && "vision-partner-card-xl",
+                  partner.size === "xxl" && "vision-partner-card-xxl",
+                ]}
+              >
+                <span class="vision-partner-logo">
+                  <img src={partner.logo} alt={partner.name} width="200" height="80" loading="lazy" decoding="async" />
+                </span>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="vision-grid-3">
+        <VisionOSCard title="Partenaires" description="Cette rubrique accueillera les partenaires du club." badge="À venir" variant="glass" />
+      </div>
+    )}
+  </VisionOSSection>
+  </div>
+</PageLayout>

@@ -77,10 +77,7 @@ const processResult = (result: any) => {
 };
 ---
 
-<PageLayout
-  title="ACTT — Camphin-en-Carembault Tennis de Table"
-  description="Camphin-en-Carembault Tennis de Table — un club de tennis de table ouvert à tous, du loisir à la compétition."
->
+<PageLayout title="Club de tennis de table à Camphin-en-Carembault | ACTT" description="Club de tennis de table à Camphin-en-Carembault : jeunes, loisir, compétition. 1re séance gratuite, raquettes prêtées, dès 25 €/saison.">
 
   <!-- BANDEAU ANNIVERSAIRE -->
   {birthdayBanner.active && (
@@ -159,113 +156,17 @@ const processResult = (result: any) => {
       "Dès 25 € la saison",
     ]}
     primaryCtaLabel="Venir essayer, c'est gratuit"
-    primaryCtaHref="#essayer"
+    primaryCtaHref="/contact"
     secondaryCtaLabel="Horaires et tarifs"
-    secondaryCtaHref="#tarifs"
+    secondaryCtaHref="/tarifs"
     image={site.assets.logo}
     imageAlt="ACTT — Camphin-en-Carembault Tennis de Table"
   />
 
 
   <!-- LE CLUB -->
-  <VisionOSSection
-    id="club"
-    eyebrow="LE CLUB"
-    title="Camphin en Carembault Tennis de Table"
-    description="Un club de tennis de table à Camphin-en-Carembault, dans un esprit ouvert et collectif."
-    spacing="sm"
-  >
-    <div class="vision-grid-2 club-panels">
 
-      <VisionOSPanel depth="raised" padding="lg" class="club-panel club-panel-primary">
-        <VisionOSBadge label="Notre histoire" variant="primary" />
-        <p class="club-tagline">{club.tagline}</p>
-        <div class="club-story">
-          {club.story.map((paragraph) => <p>{paragraph}</p>)}
-          <p class="club-story-signature">{club.storySignature}</p>
-        </div>
-
-        <div class="club-bureau">
-          <span class="club-bureau-title">Le bureau</span>
-          <ul class="club-bureau-list">
-            {club.bureau.map((member) => (
-              <li class="club-bureau-item">
-                <span class="club-bureau-role">{member.role}</span>
-                <span class="club-bureau-name">{member.name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </VisionOSPanel>
-
-      <VisionOSPanel depth="floating" padding="lg" class="club-panel club-panel-secondary">
-        <VisionOSBadge label="Juin 2020 - COVID 😢 - Jour 1 pour le ping à Camphin" variant="success" />
-        <figure class="club-photo">
-          <img
-            src="/images/club/salle-omnisports.jpg"
-            alt="La salle omnisports de Camphin-en-Carembault, où s'entraîne l'ACTT"
-            width="720"
-            height="960"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-        <VisionOSButton label="Découvrir le club" href="#essayer" variant="outline" />
-      </VisionOSPanel>
-
-    </div>
-  </VisionOSSection>
-
-
-  <!-- JOUER -->
-  <VisionOSSection
-    id="jouer"
-    eyebrow="JOUER"
-    title="Jouer à l’ACTT"
-    description="Les différentes pratiques du club."
-    spacing="sm"
-  >
-    <div class="vision-grid-3">
-      <VisionOSCard
-        title="Jeunes"
-        description="Dès le plus jeune âge, on apprend les bases, on progresse à son rythme et on se fait des copains."
-        badge="Dès le plus jeune âge"
-        variant="glass"
-      />
-      <VisionOSCard
-        title="Loisir"
-        description="Jouer pour le plaisir, sans pression ni classement. À son rythme, quand on veut."
-        badge="Pour le plaisir"
-      />
-      <VisionOSCard
-        title="Compétition"
-        description="Des équipes engagées en championnat, un esprit collectif, une vraie progression sportive."
-        badge="En championnat"
-      />
-    </div>
-  </VisionOSSection>
-
-
-  <!-- ÉQUIPES -->
-  <VisionOSSection
-    id="equipes"
-    eyebrow="ÉQUIPES"
-    title="Les équipes de l’ACTT"
-    description="Découvrez les équipes du club et leurs joueurs."
-    spacing="sm"
-  >
-    <div class="vision-grid-2 equipes-grid">
-      {teams.map((team) => (<VisionOSTeamCard team={team} />))}
-    </div>
-
-    <VisionOSHommage
-      name="BRIAN dit BRYAK"
-      message="Il nous a quitté le 31/10/2025, le PING ne t’oublie pas Bryak."
-      photo="/images/club/bryak.png"
-      photoAlt="Brian, dit Bryak"
-      signature="L’ACTT"
-    />
-  </VisionOSSection>
+<!-- ÉQUIPES -->
 
 
   <!-- ACTUALITÉS -->
@@ -289,433 +190,21 @@ const processResult = (result: any) => {
 
 
   <!-- CALENDRIER ET RÉSULTATS -->
-  <VisionOSSection
-    id="calendrier"
-    eyebrow="CALENDRIER"
-    title="Calendrier et résultats"
-    description="Les prochains rendez-vous et les derniers résultats du club."
-    spacing="sm"
-  >
-    <div class="calendrier-grid">
-
-      <article class="calendrier-card calendrier-card-upcoming">
-        <span class="calendrier-card-accent" aria-hidden="true"></span>
-
-        <header class="calendrier-card-header">
-          <span class="calendrier-card-eyebrow">À venir</span>
-          <h3 class="calendrier-card-title">Prochains matchs</h3>
-        </header>
-
-        <ul class="calendar-list" data-calendar-list>
-          {sortedCalendar.map((match) => (
-            <li
-              class="calendar-item"
-              data-date={match.date}
-              data-team={match.team}
-            >
-              <div class="calendar-item-top">
-                <span class="calendar-item-datetime">
-                  <time datetime={match.date} class="calendar-item-date">
-                    {formatDateLabel(match.date)}
-                  </time>
-                </span>
-
-                {match.location === "domicile" ? (
-                  <a
-                    href="#essayer"
-                    class="calendar-item-location calendar-item-location-home"
-                    title="Voir l'adresse de la salle"
-                  >
-                    Domicile
-                  </a>
-                ) : (
-                  <span class="calendar-item-location calendar-item-location-away">
-                    À {match.opponentCity ?? "l'extérieur"}
-                  </span>
-                )}
-              </div>
-
-              <div class="calendar-item-match">
-                <span class="calendar-item-team">{match.team}</span>
-                <span class="calendar-item-vs">—</span>
-                <span class="calendar-item-opponent">{match.opponent}</span>
-              </div>
-
-              <span class="calendar-item-division">{match.division} · {match.journee}</span>
-            </li>
-          ))}
-        </ul>
-
-        <p class="calendar-empty" data-calendar-empty hidden>
-          La phase 1 est terminée. Rendez-vous en janvier pour la suite de la saison.
-        </p>
-      </article>
-
-      {recentResults.length > 0 && (
-        <article class="calendrier-card calendrier-card-results">
-          <span class="calendrier-card-accent" aria-hidden="true"></span>
-
-          <header class="calendrier-card-header">
-            <span class="calendrier-card-eyebrow">Résultats</span>
-            <h3 class="calendrier-card-title">Derniers matchs</h3>
-          </header>
-
-          <ul class="calendar-list">
-            {recentResults.slice(0, 4).map((rawResult) => {
-              const result = processResult(rawResult);
-              return (
-                <li class="calendar-item calendar-item-result">
-                  <div class="calendar-item-top">
-                    <time datetime={result.date} class="calendar-item-date">
-                      {result.dateLabel}
-                    </time>
-
-                    <span
-                      class:list={[
-                        "calendar-result-badge",
-                        `calendar-result-badge-${result.outcome}`,
-                      ]}
-                    >
-                      {result.outcome === "victoire"
-                        ? "V"
-                        : result.outcome === "defaite"
-                        ? "D"
-                        : "N"}{" "}
-                      {result.displayScore}
-                    </span>
-                  </div>
-
-                  <div class="calendar-item-match">
-                    <span class="calendar-item-team">{result.leftTeam}</span>
-                    <span class="calendar-item-vs">—</span>
-                    <span class="calendar-item-opponent">{result.rightTeam}</span>
-                  </div>
-
-                  <span class="calendar-item-division">{result.division} · {result.journee}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </article>
-      )}
-
-    </div>
-  </VisionOSSection>
 
 
   <!-- CLASSEMENTS -->
-  <VisionOSSection
-    id="classements"
-    eyebrow="CLASSEMENTS"
-    title="Les classements des équipes"
-    description="Suivez la progression de nos équipes dans leurs championnats respectifs."
-    spacing="sm"
-  >
-    <div class="standings-grid">
-      {standings.map((team) => (
-        <article class="standings-card">
-          <header class="standings-header">
-            <h3 class="standings-title">{team.teamName} <span>({team.division} - Poule {team.poule})</span></h3>
-          </header>
-          <div class="standings-table-wrapper">
-            <table class="standings-table">
-              <thead>
-                <tr>
-                  <th class="col-pos">Pos</th>
-                  <th class="col-team">Équipe</th>
-                  <th class="col-played">Joués</th>
-                  <th class="col-points">Pts</th>
-                </tr>
-              </thead>
-              <tbody>
-                {team.data.map((row) => (
-                  <tr class:list={{ "is-actt": row.team.includes("CAMPHIN") }}>
-                    <td class="col-pos">{row.pos}</td>
-                    <td class="col-team">{row.team}</td>
-                    <td class="col-played">{row.played}</td>
-                    <td class="col-points"><strong>{row.points}</strong></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </article>
-      ))}
-    </div>
-  </VisionOSSection>
 
 
   <!-- PARTENAIRES -->
-  <VisionOSSection
-    id="partenaires"
-    eyebrow="PARTENAIRES"
-    title="Nos partenaires"
-    description="Les partenaires qui accompagnent l’ACTT."
-    align="center"
-    spacing="sm"
-  >
-    {partners.length > 0 ? (
-      <ul class="vision-partners-grid">
-        {partners.map((partner) => (
-          <li class="vision-partner-item">
-            {partner.href ? (
-              <a
-                class:list={[
-                  "vision-partner-card",
-                  "vision-partner-card-link",
-                  partner.size === "large" && "vision-partner-card-large",
-                  partner.size === "xl" && "vision-partner-card-xl",
-                  partner.size === "xxl" && "vision-partner-card-xxl",
-                ]}
-                href={partner.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={partner.name}
-              >
-                <span class="vision-partner-logo">
-                  <img src={partner.logo} alt={partner.name} width="200" height="80" loading="lazy" decoding="async" />
-                </span>
-              </a>
-            ) : (
-              <div
-                class:list={[
-                  "vision-partner-card",
-                  partner.size === "large" && "vision-partner-card-large",
-                  partner.size === "xl" && "vision-partner-card-xl",
-                  partner.size === "xxl" && "vision-partner-card-xxl",
-                ]}
-              >
-                <span class="vision-partner-logo">
-                  <img src={partner.logo} alt={partner.name} width="200" height="80" loading="lazy" decoding="async" />
-                </span>
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <div class="vision-grid-3">
-        <VisionOSCard title="Partenaires" description="Cette rubrique accueillera les partenaires du club." badge="À venir" variant="glass" />
-      </div>
-    )}
-  </VisionOSSection>
 
 
   <!-- TARIFS -->
-  <VisionOSSection
-    id="tarifs"
-    eyebrow="TARIFS"
-    title="Les tarifs de l’ACTT"
-    description="Deux formules simples, pour les enfants et les adultes."
-    align="center"
-    spacing="sm"
-  >
-    <ul class="vision-pricing-grid">
-      {pricing.map((tier) => (
-        <li class="vision-pricing-item">
-          <article class="vision-pricing-card">
-            <span class="vision-pricing-label">{tier.label}</span>
-            <p class="vision-pricing-audience">{tier.audience}</p>
-            <p class="vision-pricing-price">{tier.price}</p>
-            <p class="vision-pricing-period">par saison</p>
-            <p class="vision-pricing-schedule">{tier.schedule}</p>
-            {tier.note && (<p class="vision-pricing-note">{tier.note}</p>)}
-          </article>
-        </li>
-      ))}
-    </ul>
-  </VisionOSSection>
 
 
   <!-- PREMIÈRE SÉANCE -->
-  <VisionOSSection
-    id="essayer"
-    eyebrow="PREMIÈRE SÉANCE"
-    title="Venez directement, sans réserver"
-    align="center"
-    spacing="sm"
-  >
-
-    <div class="essayer-grid">
-
-      <div class="essayer-info">
-
-        <dl class="essayer-info-list">
-
-          <div class="essayer-info-item">
-            <dt class="essayer-info-label">Quand</dt>
-            <dd class="essayer-info-value">
-              <strong>Mardi et jeudi</strong>
-              <span>Enfants 18h–19h</span>
-              <span>Adultes 19h–21h</span>
-            </dd>
-          </div>
-
-          <div class="essayer-info-item">
-            <dt class="essayer-info-label">Où</dt>
-            <dd class="essayer-info-value">
-              <strong>Salle omnisports</strong>
-              <span>7 Rue du Joncquoy</span>
-              <span>59133 Camphin-en-Carembault</span>
-            </dd>
-          </div>
-
-          <div class="essayer-info-item">
-            <dt class="essayer-info-label">1re séance</dt>
-            <dd class="essayer-info-value">
-              <strong>Gratuite, sans engagement</strong>
-              <span>Raquettes prêtées</span>
-            </dd>
-          </div>
-
-          <div class="essayer-info-item">
-            <dt class="essayer-info-label">À apporter</dt>
-            <dd class="essayer-info-value">
-              <span>Une tenue de sport</span>
-            </dd>
-          </div>
-
-        </dl>
-
-      </div>
-
-
-      <div class="essayer-visual">
-
-        <VisionOSMap
-          label="Salle omnisports"
-          address="7 Rue du Joncquoy, 59133 Camphin-en-Carembault"
-          subtleTrigger={true}
-          class="essayer-map"
-        />
-
-        <div class="essayer-actions">
-
-          <a
-            class="essayer-itinerary"
-            href="https://www.google.com/maps/dir/?api=1&destination=7%20Rue%20du%20Joncquoy%2C%2059133%20Camphin-en-Carembault"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Itinéraire
-          </a>
-
-          <div class="essayer-contact-block">
-            <span class="essayer-contact-label">Une question ?</span>
-
-            <a
-              class="essayer-contact"
-              href={`mailto:${site.contact.email}`}
-            >
-              {site.contact.email}
-            </a>
-
-            <a
-              class="essayer-contact"
-              href={`tel:${site.contact.phone.replace(/\s+/g, "")}`}
-            >
-              {site.contact.phone}
-            </a>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <section class="essayer-followup" aria-labelledby="essayer-followup-title">
-
-      <h3 class="essayer-followup-title" id="essayer-followup-title">
-        Et après la première séance ?
-      </h3>
-
-      <div class="inscription-steps">
-
-        <article class="inscription-step">
-          <span class="inscription-step-number">1</span>
-          <h4 class="inscription-step-title">Remplissez la fiche</h4>
-          <p class="inscription-step-text">
-            À télécharger ci-dessous, ou à demander
-            directement sur place.
-          </p>
-        </article>
-
-        <article class="inscription-step">
-          <span class="inscription-step-number">2</span>
-          <h4 class="inscription-step-title">Remettez-la à la salle</h4>
-          <p class="inscription-step-text">
-            Avec votre règlement, lors d’un entraînement.
-          </p>
-        </article>
-
-      </div>
-
-      <div class="inscription-panel">
-
-        <div class="inscription-panel-content">
-
-          <a
-            class="inscription-download-button"
-            href="/documents/fiche_inscription_ACTT_2026-2027.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>↓&nbsp;&nbsp;Télécharger la fiche d'inscription 2026-2027</span>
-          </a>
-
-          <p class="inscription-download-note">
-            PDF à signer · aussi disponible à la salle
-          </p>
-
-          <div class="inscription-separator" aria-hidden="true"></div>
-
-          <div class="inscription-info-grid">
-
-            <div class="inscription-info-item">
-              <span class="inscription-info-label">Paiement</span>
-              <span class="inscription-info-value">
-                Chèque à la salle<br />
-                ou virement
-              </span>
-            </div>
-
-            <div class="inscription-info-item">
-              <span class="inscription-info-label">Contact</span>
-              <span class="inscription-info-value">
-                <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-                <span class="inscription-info-sep"> · </span>
-                <a href={`tel:${site.contact.phone.replace(/\s+/g, "")}`}>{site.contact.phone}</a>
-              </span>
-            </div>
-
-          </div>
-
-          <p class="inscription-hint">
-            Vous ne pouvez pas venir un mardi ou un jeudi ?
-            <a href={`mailto:${site.contact.email}`}>Écrivez-nous</a>
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-  </VisionOSSection>
 
 
   <!-- GALERIE -->
-  <VisionOSSection
-    id="galerie"
-    eyebrow="GALERIE"
-    title="L’ACTT en images"
-    description="Quelques moments forts de la vie du club."
-    align="center"
-    spacing="sm"
-  >
-    <VisionOSGallery />
-  </VisionOSSection>
 
 
   <div id="contact" aria-hidden="true"></div>
@@ -1111,11 +600,11 @@ const processResult = (result: any) => {
     gap: 10px;
     margin-top: 24px;
     padding-top: 20px;
-    border-top: 1px solid rgba(6, 26, 58, 0.10);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
   }
 
   .club-bureau-title {
-    color: #45617f;
+    color: #7dd3fc;
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -1142,13 +631,13 @@ const processResult = (result: any) => {
   }
 
   .club-bureau-role {
-    color: #45617f;
+    color: #cbd5e1;
     font-size: 0.9rem;
     font-weight: 500;
   }
 
   .club-bureau-name {
-    color: #061a3a;
+    color: #f8fafc;
     font-size: 0.95rem;
     font-weight: 700;
   }

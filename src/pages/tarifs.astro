@@ -1,0 +1,96 @@
+---
+
+/**
+ * =========================================================
+ * ACTT — HOME PAGE
+ * =========================================================
+ */
+
+import PageLayout from "../layouts/PageLayout.astro";
+
+import VisionOSHero from "../components/VisionOSHero.astro";
+import VisionOSSection from "../components/VisionOSSection.astro";
+import VisionOSPanel from "../components/VisionOSPanel.astro";
+import VisionOSCard from "../components/VisionOSCard.astro";
+import VisionOSButton from "../components/VisionOSButton.astro";
+import VisionOSBadge from "../components/VisionOSBadge.astro";
+import VisionOSTeamCard from "../components/VisionOSTeamCard.astro";
+import VisionOSGallery from "../components/VisionOSGallery.astro";
+import VisionOSMap from "../components/VisionOSMap.astro";
+import VisionOSNewsCard from "../components/VisionOSNewsCard.astro";
+import VisionOSHommage from "../components/VisionOSHommage.astro";
+import VisionOSPricingMotion from "../components/VisionOSPricingMotion";
+
+import { club } from "../data/club";
+import { teams } from "../data/teams";
+import { partners } from "../data/partners";
+import { pricing } from "../data/pricing";
+import { calendar, recentResults } from "../data/calendar";
+import { news } from "../data/news";
+import { standings } from "../data/standings";
+import { site } from "../config/site";
+
+// Configuration du bandeau anniversaire (passer active à false pour le masquer)
+const birthdayBanner = {
+  active: false,
+  eyebrow: "AUJOURD'HUI, ON CÉLÈBRE !",
+  name: "Hervé",
+  message: "Toute l'équipe ACTT te souhaite une superbe journée.",
+};
+
+// Génère un label de date : "Dim. 20 sept."
+const formatDateLabel = (iso: string) => {
+  const d = new Date(iso + "T12:00:00");
+  const days = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
+  const months = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}`;
+};
+
+// Tri par date, puis par équipe
+const sortedCalendar = [...calendar].sort((a, b) => {
+  if (a.date !== b.date) return a.date.localeCompare(b.date);
+  return a.team.localeCompare(b.team);
+});
+
+// Actualités triées par date décroissante (plus récentes en premier)
+const sortedNews = [...news].sort((a, b) => b.date.localeCompare(a.date));
+
+// Traite un résultat : quand le match était à l'extérieur,
+// on affiche l'adversaire en premier (convention sportive
+// "recevant — visiteur") et on inverse le score.
+const processResult = (result: any) => {
+  const isAway = result.location === "extérieur";
+
+  let leftTeam = result.team;
+  let rightTeam = result.opponent;
+  let displayScore = result.score;
+
+  if (isAway) {
+    leftTeam = result.opponent;
+    rightTeam = result.team;
+
+    const parts = String(result.score).split("-").map((s: string) => s.trim());
+    if (parts.length === 2) {
+      displayScore = `${parts[1]} - ${parts[0]}`;
+    }
+  }
+
+  return { ...result, leftTeam, rightTeam, displayScore };
+};
+
+---
+
+<PageLayout title="Tarifs et horaires | Tennis de table Camphin-en-Carembault" description="Enfants 25 €, adultes 30 € la saison. Mardi et jeudi, salle omnisports de Camphin-en-Carembault. 1re séance gratuite, raquettes prêtées.">
+  <div class="vision-subpage">
+<VisionOSSection
+    id="tarifs"
+    eyebrow="TARIFS"
+    title="Les tarifs de l’ACTT"
+    description="Deux formules simples, pour les enfants et les adultes."
+    align="center"
+    spacing="sm"
+  >
+    <VisionOSPricingMotion pricing={pricing} client:load />
+  </VisionOSSection>
+  </div>
+</PageLayout>

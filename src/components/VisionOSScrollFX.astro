@@ -1,0 +1,120 @@
+---
+// Scroll fluide Lenis + profondeur VisionOS au scroll (CSS Scroll-Driven + fallback)
+---
+
+<script>
+  import Lenis from "lenis";
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Scroll fluide Lenis (desktop & tactile, 1 seule instance persistante)
+  if (!reducedMotion && !(window as any).__acttLenis) {
+    const lenis = new Lenis({
+      autoRaf: true,
+      duration: 1.05,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      anchors: true,
+    });
+    (window as any).__acttLenis = lenis;
+
+    // Remonter en haut proprement lors des changements de page Astro
+    document.addEventListener("astro:after-swap", () => {
+      lenis.scrollTo(0, { immediate: true });
+    });
+  }
+
+  // 2. Fallback léger si le navigateur ne supporte pas encore animation-timeline: view()
+  const initDepthFallback = () => {
+    if (reducedMotion || CSS.supports("animation-timeline", "view()")) return;
+
+    const targets = document.querySelectorAll<HTMLElement>(
+      ".news-card, .visionos-card, .visionos-panel, .team-card, .club-panel"
+    );
+    if (!targets.length) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in-view");
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    targets.forEach((el) => {
+      el.classList.add("visionos-depth-fallback");
+      io.observe(el);
+    });
+  };
+
+  document.addEventListener("astro:page-load", initDepthFallback);
+  if (document.readyState === "complete") {
+    initDepthFallback();
+  } else {
+    window.addEventListener("load", initDepthFallback, { once: true });
+  }
+</script>
+
+<style is:global>
+  /* Base recommandée par Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  /* 100 % natif CSS Scroll-Driven Animations (Chrome / Edge / Safari récents) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .news-card,
+      .visionos-card,
+      .visionos-panel,
+      .team-card,
+      .club-panel {
+        animation: visionosDepthReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 26%;
+        will-change: transform, opacity;
+      }
+
+      @keyframes visionosDepthReveal {
+        from {
+          opacity: 0.35;
+          transform: scale(0.94) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+    }
+  }
+
+  /* Fallback GPU pour Firefox / Floorp si animation-timeline n'est pas actif */
+  @media (prefers-reduced-motion: no-preference) {
+    .visionos-depth-fallback {
+      opacity: 0.35;
+      transform: scale(0.94) translateY(20px);
+      transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .visionos-depth-fallback.is-in-view {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+</style>
