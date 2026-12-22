@@ -39,4 +39,10 @@ export const partners: Partner[] = [
     href: "https://www.credit-agricole.fr",
     size: "xl",
   },
+  {
+    name: "AYM FABRIQ",
+    logo: "/images/partners/aym-fabriq.png",
+    description: "Personnalisation textile et goodies — 06 51 72 15 15 — aymfabriq@gmail.com",
+    size: "large",
+  },
 ];
