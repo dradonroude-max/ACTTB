@@ -55,7 +55,7 @@ export const site = {
 
   assets: {
     logo: "/images/logo/logoactt.png",
-    favicon: "/favicon.svg",
+    favicon: "/favicon-96x96.png",
   },
 
   // -------------------------------------------------------
