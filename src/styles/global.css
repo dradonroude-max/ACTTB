@@ -1259,3 +1259,16 @@ html body section.legal-page a.legal-back:hover {
   }
 }
 /* === END ACTT LEGAL BACK FIX === */
+
+/* FIX_FOOTER_ZINDEX_GALLERY */
+main,
+main.vision-main {
+  position: relative;
+  z-index: 10;
+}
+
+.vision-footer,
+footer.vision-footer {
+  position: relative;
+  z-index: 1;
+}
