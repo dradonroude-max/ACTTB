@@ -20,6 +20,20 @@ export const news: NewsItem[] = [
     date: "2026-12-22",
     dateLabel: "22 déc. 2026",
     category: "Vie du club",
+    title: "🎄 Fermeture pendant les vacances de Noël",
+    body: [
+      "Bonjour à tous,",
+      "Le PING sera fermé pendant les vacances de Noël et du Nouvel An, soit du samedi 19 décembre au 4 janvier 2027.",
+      "Je vous souhaite de très bonnes fêtes de fin d'année.",
+      "Sportivement,",
+    ],
+    author: "Éric",
+    image: "/images/news/fermeture-noel-2026.jpeg",
+  },
+  {
+    date: "2026-12-22",
+    dateLabel: "22 déc. 2026",
+    category: "Vie du club",
     title: "🌲🎁 Pot de Noël au club",
     body: [
       "Un grand merci à tous pour ce beau moment partagé lors de notre pot de Noël au club.",
