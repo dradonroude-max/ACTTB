@@ -1191,3 +1191,71 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, rgba(56, 189, 248, 0.8), rgba(16, 185, 129, 0.8));
 }
+
+/* === ACTT LEGAL BACK FIX === */
+html body section.legal-page .legal-footer {
+  margin-top: 44px !important;
+  padding: 28px 0 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  min-height: 0 !important;
+  width: 100% !important;
+}
+
+html body section.legal-page a.legal-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 12px 24px !important;
+  border-radius: 999px !important;
+  background: rgba(10, 24, 52, 0.78) !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+  color: #e0f2fe !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease !important;
+}
+
+html body section.legal-page a.legal-back:hover {
+  color: #ffffff !important;
+  background: rgba(56, 189, 248, 0.2) !important;
+  border-color: rgba(56, 189, 248, 0.75) !important;
+  transform: translateX(-2px) !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 767px) {
+  html body section.legal-page .legal-footer {
+    margin-top: 36px !important;
+    padding-top: 24px !important;
+  }
+
+  html body section.legal-page a.legal-back {
+    width: 100% !important;
+    max-width: 280px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body section.legal-page a.legal-back {
+    transition: none !important;
+  }
+  html body section.legal-page a.legal-back:hover {
+    transform: none !important;
+  }
+}
+/* === END ACTT LEGAL BACK FIX === */
