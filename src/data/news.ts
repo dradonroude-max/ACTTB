@@ -17,6 +17,20 @@ export interface NewsItem {
 
 export const news: NewsItem[] = [
   {
+    date: "2026-12-22",
+    dateLabel: "22 déc. 2026",
+    category: "Vie du club",
+    title: "🌲🎁 Pot de Noël au club",
+    body: [
+      "Un grand merci à tous pour ce beau moment partagé lors de notre pot de Noël au club.",
+      "Échanges et bonne humeur étaient au rendez-vous pour clôturer l'année ensemble.",
+      "Nous vous souhaitons de belles fêtes de fin d'année.",
+      "À très bientôt pour la reprise des entraînements. 🏓",
+    ],
+    author: "Éric",
+    image: "/images/gallery/photo-68.jpg",
+  },
+  {
     date: "2026-11-28",
     dateLabel: "28 nov. 2026",
     category: "Solidarité",

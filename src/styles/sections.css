@@ -1157,6 +1157,29 @@
     transform-origin: center center;
   }
 
+  .vision-partner-card-contain {
+    padding: 16px 12px;
+  }
+
+  .vision-partner-card-contain .vision-partner-logo {
+    height: auto;
+    max-height: 160px;
+    padding: 8px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .vision-partner-card-contain .vision-partner-logo img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 144px;
+    object-fit: contain;
+    transform: none;
+  }
+
   .vision-partner-name {
     color: #061a3a;
     font-size: var(--vision-text-md);
@@ -1402,6 +1425,29 @@
 
     .vision-partner-card-xxl .vision-partner-logo { height: 130px; }
     .vision-partner-card-xxl .vision-partner-logo img { transform: scale(1.05); }
+
+  .vision-partner-card-contain {
+    padding: 16px 12px;
+  }
+
+  .vision-partner-card-contain .vision-partner-logo {
+    height: auto;
+    max-height: 160px;
+    padding: 8px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .vision-partner-card-contain .vision-partner-logo img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 144px;
+    object-fit: contain;
+    transform: none;
+  }
   }
 
 

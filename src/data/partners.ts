@@ -7,7 +7,7 @@ export interface Partner {
   logo: string;
   href?: string;
   description?: string;
-  size?: "normal" | "large" | "xl" | "xxl";
+  size?: "normal" | "large" | "xl" | "xxl" | "contain";
   dark?: boolean;
 }
 
@@ -43,6 +43,6 @@ export const partners: Partner[] = [
     name: "AYM FABRIQ",
     logo: "/images/partners/aym-fabriq.png",
     description: "Personnalisation textile et goodies — 06 51 72 15 15 — aymfabriq@gmail.com",
-    size: "large",
+    size: "contain",
   },
 ];
