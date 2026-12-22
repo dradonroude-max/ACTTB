@@ -115,9 +115,9 @@ export default function VisionOSHeroLogoMotion({
         initial={
           prefersReduced
             ? { opacity: 1 }
-            : { opacity: 0, scale: 0.76, filter: "blur(14px)" }
+            : { opacity: 1, scale: 0.92 }
         }
-        animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+        animate={{ opacity: 1, scale: 1 }}
         transition={{
           type: "spring",
           stiffness: 210,
@@ -207,8 +207,15 @@ export default function VisionOSHeroLogoMotion({
                   >
                     <img
                       src={String(src).replace(/logoactt\.png$/i, "logoactt.webp")}
+                      srcSet={/logoactt\.(png|webp)$/i.test(String(src)) ? "/images/logo/logoactt-280.webp 280w, /images/logo/logoactt.webp 560w" : undefined}
+                      sizes={/logoactt\.(png|webp)$/i.test(String(src)) ? "(max-width: 767px) 160px, 220px" : undefined}
+                      width={560}
+                      height={424}
                       alt={alt}
-                      className="vhlm-logo-img" fetchPriority="high" loading="eager" decoding="sync"
+                      className="vhlm-logo-img"
+                      fetchPriority="high"
+                      loading="eager"
+                      decoding="sync"
                       draggable={false}
                     />
                   </motion.div>
