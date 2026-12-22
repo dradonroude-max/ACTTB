@@ -466,6 +466,52 @@ export default function VisionOSTeamsMotion({ teams }: Props) {
           color: #7dd3fc;
           border: 1px solid rgba(56, 189, 248, 0.4);
         }
+        /* === ACTT MOBILE CENTERING FIX === */
+        .vtm-filters {
+          box-sizing: border-box;
+          margin-inline: auto;
+        }
+        @media (max-width: 767px) {
+          .vtm-filters {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: center !important;
+            width: 100% !important;
+            max-width: 340px !important;
+            margin-inline: auto !important;
+            padding: 6px !important;
+            gap: 6px !important;
+            border-radius: 20px !important;
+            background: rgba(10, 24, 52, 0.72) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            box-sizing: border-box !important;
+          }
+          .vtm-filter-btn {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+            padding: 10px 16px !important;
+            border-radius: 14px !important;
+            text-align: center !important;
+            white-space: nowrap !important;
+            box-sizing: border-box !important;
+          }
+          .vtm-filter-pill {
+            border-radius: 14px !important;
+          }
+          .vtm-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 20px;
+          }
+          .vtm-card {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 18px 16px;
+          }
+        }
+        /* === END ACTT MOBILE CENTERING FIX === */
       `}</style>
     </div>
   );

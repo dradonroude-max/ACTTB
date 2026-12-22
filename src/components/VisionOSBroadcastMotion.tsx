@@ -819,6 +819,61 @@ export default function VisionOSBroadcastMotion({
           border: 1px solid rgba(255, 255, 255, 0.1);
           color: #cbd5e1;
         }
+        /* === ACTT MOBILE CENTERING FIX === */
+        .vbm-topbar {
+          width: 100%;
+        }
+        .vbm-tabs {
+          box-sizing: border-box;
+          margin-inline: auto;
+        }
+        @media (max-width: 767px) {
+          .vbm-tabs {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: center !important;
+            width: 100% !important;
+            max-width: 340px !important;
+            margin-inline: auto !important;
+            padding: 6px !important;
+            gap: 6px !important;
+            border-radius: 20px !important;
+            background: rgba(10, 24, 52, 0.72) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            box-sizing: border-box !important;
+          }
+          .vbm-tab-btn {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+            padding: 10px 16px !important;
+            border-radius: 14px !important;
+            text-align: center !important;
+            white-space: nowrap !important;
+            box-sizing: border-box !important;
+          }
+          .vbm-tab-pill {
+            border-radius: 14px !important;
+          }
+          .vbm-two-col-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+          }
+          .vbm-card {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 18px 14px;
+          }
+          .vbm-table-head,
+          .vbm-row {
+            grid-template-columns: 28px minmax(0, 1fr) 32px 40px;
+            gap: 8px;
+            padding-inline: 8px;
+          }
+        }
+        /* === END ACTT MOBILE CENTERING FIX === */
       `}</style>
     </div>
   );
